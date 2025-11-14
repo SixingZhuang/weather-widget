@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web1 - Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <h1>Welcome to the Real-time Weather Helper!</h1>
+            <p>- Search For Weather in Any City Easily -</p>
+            <nav class = "navbar">
+                <a href="#about">About</a>
+                <a href="#tips">Tips</a>
+            </nav>
+        </div>
+        <div id = "header-slider" class="header-slider">
+            <img src="sunny.jpg" class="active" alt="Sunny">
+            <img src="rainy.jpg" alt="Rainy">
+            <img src="cloudy.jpg" alt="Cloudy">
+            <img src="snowy.jpg" alt="Snowy">
+        </div>
+    </header>
+
+    <main>
+
+        <section id="about" class="info-section">
+            <h2>Search For Weather in Any City Easily</h2>
+            <p>Before heading out, the big questions are “What should I wear? Do I need an umbrella? Will the weather change by the time I'm coming back?” This helper puts the day's essentials together to help clients make quick and informed decisions.</p>
+            <p>With this app, you can get real-time weather updates for any city around the world. Simply enter the city name in the search box, and you'll receive accurate weather information including temperature, humidity, and a brief description of the current weather conditions.</p>
+            <p>Stay informed and plan your day better with our easy-to-use weather app!</p>
+        </section> 
+
+        <section class="search-box">
+            <form>
+                <input id="city" type="text" placeholder="Enter city name" class="search-input"/>
+                <button id= "search-btn" type="submit">Get Weather</button>
+            </form>
+        </section>
+
+        <section class="weather-info">
+            <table class="weather-table" role="table" aria-label="Current weather">
+                <thead>
+                    <tr>
+                        <th class="city-name" colspan="2">City Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Temperature</th>
+                        <td class="temperature">--°F</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Feels Like</th>
+                        <td class="feels-like-temp">--°F</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Description</th>
+                        <td class="description">--</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Humidity</th>
+                        <td class="humidity">--%</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Wind Speed</th>
+                        <td class="wind">-- mph</td>
+                    </tr>
+                </tbody>
+            </table>  
+        </section>
+
+        <section id="tips" class="info-section">
+            <h2>Tips for Using the Weather App</h2>
+            <ul>
+                <li>Enter the city name accurately to get precise weather information.</li>
+                <li>Check the weather forecast regularly for any sudden changes.</li>
+                <li>Use the app to plan your outdoor activities accordingly.</li>
+            </ul>
+        </section>
+        
+    </main>
+    <footer>
+            © CSE2004 Web#1 | 
+            <a href="https://openweathermap.org/"> OpenWeatherMap</a>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

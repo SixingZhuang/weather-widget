@@ -1,0 +1,241 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+:root{
+  --content-width: clamp(320px, 66.666vw, 900px);
+}
+
+/* ===== Header ===== */
+.site-header {
+  position: relative;
+  min-height: 36vh;
+  overflow: hidden;
+}
+
+.header-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2.5rem;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.15));
+}
+
+.header-content h1{
+  font-size: clamp(1.4rem, 6vw + .5rem, 3rem);
+  line-height: 1.15;
+  max-width: 95vw;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.header-content nav{
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: .5rem 0;
+}
+
+.header-content nav a{
+  color: #fff;
+  font-size: 1.25rem;
+  text-decoration: none;
+  padding: .35rem .7rem;
+  border-radius: .4rem;
+}
+
+.header-content nav a:hover,
+.header-content nav a[aria-current="page"]{
+  background: rgba(255,255,255,.18);
+}
+
+.header-content p{
+  font-size: clamp(.9rem, 2.6vw, 1.25rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 480px){
+  .header-content{ padding: 1.25rem; }
+  .header-content nav{ gap: .5rem; }
+}
+
+.header-slider{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.header-slider img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .8s ease;
+}
+
+.header-slider img.active{ opacity: 1; }
+
+/* ===== Main content ===== */
+.search-box{
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  padding: 0 .75rem;
+}
+
+.search-box form{
+  display: flex;
+  gap: .5rem;
+  width: var(--content-width);
+  margin: 0 auto;
+}
+
+.search-box input{
+  padding: .6rem .8rem;
+  font-size: 1rem;
+  min-width: 240px;
+  border: 1px solid #ccc;
+  border-radius: .5rem;
+}
+
+.search-box button{
+  padding: .6rem 1rem;
+  font-size: 1rem;
+  border: 0;
+  border-radius: .5rem;
+  background: #1f3558;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.search-box button:hover{ filter: brightness(1.06); }
+
+@media (max-width: 600px){
+  .search-box form{ flex-direction: column; }
+  .search-box input, .search-box button{ width: 100%; }
+}
+
+/* Weather Table Section */
+.table-wrap{
+  width: var(--content-width);
+  margin: 1.25rem auto 2rem;
+  padding: 0 .75rem;
+  overflow-x: auto;
+}
+.weather-info{
+  width: var(--content-width);
+  margin: 1.25rem auto 2rem;
+  padding: 0 .75rem;
+  text-align: left;
+}
+
+.weather-table{
+  width: 100%;
+  border-collapse: collapse;
+  background: #1f3558;
+  border: 1px solid #2a4365;
+  border-radius: .75rem;
+  overflow: hidden;
+}
+
+.weather-table thead .city-name{
+  text-align: left;
+  font-weight: 700;
+  color: #e6f1ff;
+  padding: .8rem 1rem;
+  background: #0b1624;
+  border-bottom: 1px solid #2a4365;
+  font-size: 1.05rem;
+}
+
+.weather-table thead th{
+  color: #e6f1ff;
+  background: #1b2f4d;
+  border-bottom: 1px solid #2a4365;
+  padding: .7rem 1rem;
+  text-align: left;
+}
+
+.weather-table th[scope="row"],
+.weather-table td{
+  color: #ffffff;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid #1e3352;
+}
+
+.weather-table tbody tr:nth-child(odd){
+  background: #192c49;
+}
+
+.weather-table tbody tr:hover{
+  background: #2a4e7c;
+}
+
+.weather-table th[scope="row"]{ width: 40%; font-weight: 600; }
+.weather-table td{ width: 60%; }
+
+/* Page background */
+body{ 
+  background:  #dbe4ee; 
+}
+
+.search-box input{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.weather-table thead th:not(.city-name){
+  color: #e6f1ff;
+  background: #1b2f4d;
+  border-bottom: 1px solid #2a4365;
+  padding: .7rem 1rem;
+  text-align: left;
+}
+
+.weather-table{
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+  border-radius: .9rem;
+}
+
+footer{
+  margin-top: auto; 
+  text-align: center;
+  padding: 0.5rem 0;
+  color: #0b1624;
+  border-top: 1px solid rgba(0,0,0,.06);
+  font-size: .95rem;
+}
+
+/* info navigation  */
+.info-section{
+  width: var(--content-width);
+  margin: 1.75rem auto;          
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  color: #0b1624;
+  border-radius: .75rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+  line-height: 1.65;
+}
+
+.info-section + .info-section{
+  margin-top: 2.25rem;           
+}
+
+.info-section h2{ margin-bottom: .5rem; }
+.info-section ul{ padding-left: 1.2rem; margin-top: .25rem; }
+.info-section li{ margin: .25rem 0; }
+
+@media (max-width: 600px){
+  .info-section{ padding: .9rem 1rem; }
+}
